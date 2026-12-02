@@ -1,0 +1,59 @@
+@font-face{font-family:"Noto Sans Site";src:url("noto-regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Noto Sans Site";src:url("noto-bold.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{--primary:#006B7D;--secondary:#00909E;--accent:#E5A823;--text:#0E2A30;--line:#d3e4e7;--soft:#eef7f8}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--text);font-family:"Noto Sans Site",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.45}
+.page{max-width:480px;margin:0 auto;padding:8px 16px 28px}
+a{color:var(--primary)}
+:focus-visible{outline:3px solid var(--text);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.top{display:flex;justify-content:space-between;align-items:center;min-height:48px;border-bottom:3px solid var(--accent)}
+.brand{font-weight:700;text-decoration:none;padding:10px 0}
+.pos{font-weight:700}
+.word-page{text-align:center}
+.icon{display:block;width:128px;height:128px;margin:16px auto 0}
+.word{font-size:40px;line-height:1.15;margin:4px 0 20px;overflow-wrap:anywhere}
+.play{display:inline-flex;flex-direction:column;align-items:center;gap:18px;border:0;background:none;padding:4px;font:inherit;color:var(--primary);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.play-circle{display:grid;place-items:center;width:96px;height:96px;border-radius:50%;background:var(--primary);color:#fff;box-shadow:0 0 0 6px var(--soft)}
+.play-circle svg{width:44px;height:44px}
+.play .i-pause,.play[aria-pressed="true"] .i-play{display:none}
+.play[aria-pressed="true"] .i-pause{display:block}
+.play-label{font-weight:700;font-size:19px}
+.play.pulse .play-circle{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 6px var(--soft),0 0 0 6px rgba(229,168,35,.85)}50%{box-shadow:0 0 0 6px var(--soft),0 0 0 20px rgba(229,168,35,0)}}
+@media (prefers-reduced-motion:reduce){.play.pulse .play-circle{animation:none;box-shadow:0 0 0 6px var(--accent)}}
+audio{width:100%;margin-top:8px}
+.phrase{font-size:23px;font-weight:700;margin:22px 0 10px}
+.translations{margin:0 0 22px}
+.translations p{margin:2px 0}
+.label{color:var(--primary);font-weight:700}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;padding:10px 14px;border:2px solid var(--primary);border-radius:14px;background:#fff;color:var(--primary);font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.btn-solid{background:var(--primary);color:#fff}
+.wide{width:100%;margin-top:14px}
+.progress{margin:20px 0 0;padding:12px 14px;border-radius:14px;background:var(--soft);text-align:center}
+.progress p{margin:0}
+.progress .done{margin-top:6px;font-weight:700}
+.progress .btn{width:100%;margin-top:12px}
+.confirm p{margin:12px 0}
+.tg{margin:8px 0 0;font-size:15px}
+.tg a{display:inline-block;padding:12px 10px}
+.title{font-size:30px;line-height:1.2;margin:18px 0 8px}
+.lead{margin:0 0 18px}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media (min-width:420px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:128px;padding:20px 6px 12px;border:2px solid var(--line);border-radius:16px;color:var(--text);text-decoration:none}
+.card-icon{width:56px;height:56px}
+.card-word{margin-top:8px;font-weight:700;text-align:center;overflow-wrap:anywhere}
+.num{position:absolute;top:6px;left:10px;font-size:14px;color:var(--primary);font-weight:700}
+.check{position:absolute;top:6px;right:6px;display:none;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--text);place-items:center}
+.check svg{width:16px;height:16px}
+.card.listened{border-color:var(--secondary);background:var(--soft)}
+.card.listened .check{display:grid}
+.home{text-align:center;padding-top:28px}
+.home .title{font-size:34px}
+.soon{margin:22px 0 0;font-weight:700}
+.about{margin:10px 0 0}
+.foot{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;text-align:center}
